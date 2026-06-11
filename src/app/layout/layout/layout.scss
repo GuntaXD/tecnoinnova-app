@@ -1,0 +1,60 @@
+:host {
+    display: block;
+    height: 100vh;
+}
+
+.layout-shell {
+    display: flex;
+    height: 100%;
+    width: 100%;
+    overflow: hidden;
+}
+
+.layout-sidebar {
+    flex: 0 0 280px;
+    height: 100%;
+    border-right: 1px solid #d8dee4;
+}
+
+.layout-main {
+    flex: 1;
+    min-width: 0;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+.topbar {
+    flex: 0 0 auto;
+}
+
+.layout-content {
+    flex: 1;
+    min-height: 0;
+    overflow: auto;
+    padding: 1rem;
+    background-color: #f2f4f7;
+}
+
+@media (max-width: 991.98px) {
+    :host {
+        height: auto;
+        min-height: 100vh;
+    }
+
+    .layout-shell {
+        display: block;
+        height: auto;
+        overflow: visible;
+    }
+
+    .layout-sidebar {
+        height: auto;
+        border-right: 0;
+        border-bottom: 1px solid #d8dee4;
+    }
+
+    .layout-main {
+        height: auto;
+    }
+}

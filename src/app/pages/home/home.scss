@@ -1,0 +1,58 @@
+.home-wrapper {
+	width: 100%;
+	min-height: calc(100dvh - 7.5rem);
+	display: flex;
+}
+
+.home-wrapper > .card-body {
+	width: 100%;
+	display: flex;
+	flex-direction: column;
+}
+
+.capsule-tabs {
+	justify-content: flex-start;
+}
+
+.capsule-tabs .nav-item {
+	flex: 0 0 auto;
+}
+
+.nav-pills .nav-link {
+	border-radius: 999px;
+	width: auto;
+	max-width: 220px;
+	padding-inline: 1.25rem;
+	white-space: nowrap;
+}
+
+.item-card {
+	background-color: #cfd7e4;
+	border: 1px solid #e2e8f0;
+	transition: transform 0.15s ease;
+}
+
+.item-card:hover {
+	transform: translateY(-2px);
+	background-color: #eef3f9;
+}
+
+.tab-content {
+	flex: 1;
+}
+
+@media (max-width: 991.98px) {
+	.home-wrapper {
+		min-height: calc(100dvh - 6rem);
+	}
+}
+
+:host ::ng-deep .clean-dataview.p-dataview,
+:host ::ng-deep .clean-dataview .p-dataview-content,
+:host ::ng-deep .clean-dataview .p-dataview-header,
+:host ::ng-deep .clean-dataview .p-dataview-footer {
+	border: 0 !important;
+	box-shadow: none !important;
+	background: transparent;
+}
+

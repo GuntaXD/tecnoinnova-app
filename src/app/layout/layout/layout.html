@@ -1,0 +1,20 @@
+<div class="layout-shell">
+	<app-sidebar class="layout-sidebar"></app-sidebar>
+
+	<section class="layout-main">
+		<header class="topbar navbar navbar-expand bg-primary px-3 px-md-4">
+			<div class="container-fluid p-0">
+				<span class="navbar-brand text-white mb-0 h1">TecnoInnova</span>
+
+				<div class="d-flex align-items-center gap-2 ms-auto">
+					<button class="btn btn-sm btn-outline-light" type="button">Alertas</button>
+					<button class="btn btn-sm btn-light" type="button">Perfil</button>
+				</div>
+			</div>
+		</header>
+
+		<main class="layout-content">
+			<router-outlet></router-outlet>
+		</main>
+	</section>
+</div>
