@@ -1,0 +1,47 @@
+<section class="empleados-page">
+  <div class="empleados-shell">
+    <div class="header-row">
+      <h1 class="title">Grid de Empleados</h1>
+      <span class="pill">{{ empleados().length }} registros</span>
+    </div>
+
+    @if (loading()) {
+      <p class="text-muted">Cargando empleados...</p>
+    }
+
+    @if (errorMessage()) {
+      <p class="alert alert-danger" role="alert">{{ errorMessage() }}</p>
+    }
+
+    @if (!loading() && !errorMessage()) {
+      <div class="table-responsive">
+        <table class="table table-striped table-hover align-middle mb-0">
+          <thead class="table-light">
+            <tr>
+              <th>Nombre completo</th>
+              <th>Correo</th>
+              <th>Rol</th>
+              <th>Zona geografica</th>
+              <th>Disponibilidad</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (empleado of empleados(); track empleado.user_id) {
+              <tr>
+                <td>{{ empleado.nombre_completo }}</td>
+                <td>{{ empleado.email }}</td>
+                <td>{{ empleado.rol }}</td>
+                <td>{{ empleado.zona_geografica }}</td>
+                <td>
+                  <span class="badge" [class.bg-success]="empleado.disponibilidad" [class.bg-secondary]="!empleado.disponibilidad">
+                    {{ empleado.disponibilidad ? 'Activo' : 'Inactivo' }}
+                  </span>
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    }
+  </div>
+</section>

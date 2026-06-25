@@ -1,1 +1,28 @@
-<p>topbar works!</p>
+<header class="topbar navbar navbar-expand bg-primary px-3 px-md-4">
+	<div class="container-fluid p-0">
+		<span class="navbar-brand text-white mb-0 h1">TecnoInnova</span>
+
+		<div class="d-flex align-items-center gap-2 ms-auto">
+			<button class="btn btn-sm btn-outline-light" type="button">Alertas</button>
+
+			<div class="dropdown">
+				<button
+					class="btn btn-sm btn-light dropdown-toggle"
+					type="button"
+					data-bs-toggle="dropdown"
+					aria-expanded="false"
+				>
+					{{ userDisplayName() }}
+				</button>
+
+				<ul class="dropdown-menu dropdown-menu-end shadow-sm">
+					<li><a class="dropdown-item" href="#">Profile</a></li>
+					<li><hr class="dropdown-divider" /></li>
+					<li>
+						<button class="dropdown-item" type="button" (click)="onLogout()">Log-out</button>
+					</li>
+				</ul>
+			</div>
+		</div>
+	</div>
+</header>

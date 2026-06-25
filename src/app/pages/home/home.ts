@@ -1,19 +1,18 @@
-import { Component, signal } from '@angular/core';
+import { Component, OnInit, inject, signal } from '@angular/core';
 import { DataViewModule } from 'primeng/dataview';
+import { SupabaseAuthService } from '../../core/services/supabase-auth.service';
 
 type Producto = {
-  id: number;
-  nombre: string;
-  categoria: string;
-  precio: string;
+  id_producto: number;
+  nombre_producto: string;
+  tipo: string | null;
+  precio_unitario: number;
+  stock_actual: number;
+  stock_minimo: number;
+  id_proveedor: number | null;
 };
 
-type Servicio = {
-  id: number;
-  nombre: string;
-  modalidad: string;
-  tarifa: string;
-};
+type Servicio = Producto;
 
 @Component({
   selector: 'app-home',
@@ -22,20 +21,46 @@ type Servicio = {
   styleUrl: './home.scss',
 })
 export class Home {
-  protected readonly activeTab = signal<'productos' | 'servicios'>('productos');
-  protected readonly productos: Producto[] = [
-    { id: 1, nombre: 'Laptop Pro 14', categoria: 'Computo', precio: '$1,250' },
-    { id: 2, nombre: 'Mouse Inalambrico X', categoria: 'Accesorios', precio: '$35' },
-    { id: 3, nombre: 'Monitor 27 4K', categoria: 'Perifericos', precio: '$420' },
-  ];
+  private readonly authService = inject(SupabaseAuthService);
+  private readonly currencyFormatter = new Intl.NumberFormat('es-EC', {
+    style: 'currency',
+    currency: 'USD',
+    maximumFractionDigits: 2,
+  });
 
-  protected readonly servicios: Servicio[] = [
-    { id: 1, nombre: 'Mantenimiento Preventivo', modalidad: 'En sitio', tarifa: '$80' },
-    { id: 2, nombre: 'Soporte Remoto', modalidad: 'Virtual', tarifa: '$45' },
-    { id: 3, nombre: 'Implementacion de Red', modalidad: 'Proyecto', tarifa: '$350' },
-  ];
+  protected readonly loading = signal(true);
+  protected readonly errorMessage = signal('');
+  protected readonly activeTab = signal<'productos' | 'servicios'>('productos');
+  protected readonly productos = signal<Producto[]>([]);
+  protected readonly servicios = signal<Servicio[]>([]);
 
   protected setTab(tab: 'productos' | 'servicios'): void {
     this.activeTab.set(tab);
+  }
+
+  async ngOnInit(): Promise<void> {
+    const { data, error } = await this.authService.getProductosServicios();
+
+    if (error) {
+      this.errorMessage.set(error.message);
+      this.loading.set(false);
+      return;
+    }
+
+    const items = data ?? [];
+    const productos = items.filter(item => !this.isServicio(item.tipo));
+    const servicios = items.filter(item => this.isServicio(item.tipo));
+
+    this.productos.set(productos);
+    this.servicios.set(servicios);
+    this.loading.set(false);
+  }
+
+  protected formatPrice(value: number): string {
+    return this.currencyFormatter.format(value);
+  }
+
+  private isServicio(tipo: string | null): boolean {
+    return (tipo ?? '').trim().toLowerCase() === 'servicio';
   }
 }

@@ -1,0 +1,43 @@
+<section class="ordenes-page">
+  <div class="ordenes-shell">
+    <div class="header-row">
+      <h1 class="title">Grid de ordenes</h1>
+      <span class="pill">{{ ordenes().length }} registros</span>
+    </div>
+
+    @if (loading()) {
+      <p class="text-muted">Cargando ordenes...</p>
+    }
+
+    @if (errorMessage()) {
+      <p class="alert alert-danger" role="alert">{{ errorMessage() }}</p>
+    }
+
+    @if (!loading() && !errorMessage()) {
+      <div class="table-responsive">
+        <table class="table table-striped table-hover align-middle mb-0">
+          <thead class="table-light">
+            <tr>
+              <th>ID Orden</th>
+              <th>Fecha programada</th>
+              <th>Estado instalacion</th>
+              <th>ID Pedido</th>
+              <th>ID Tecnico</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (orden of ordenes(); track orden.id_orden) {
+              <tr>
+                <td>{{ orden.id_orden }}</td>
+                <td>{{ orden.fecha_programada }}</td>
+                <td>{{ orden.estado_instalacion }}</td>
+                <td>{{ orden.id_pedido }}</td>
+                <td>{{ orden.id_tecnico ?? '-' }}</td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    }
+  </div>
+</section>

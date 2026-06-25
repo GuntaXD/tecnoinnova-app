@@ -1,0 +1,47 @@
+<section class="pedidos-page">
+  <div class="pedidos-shell">
+    <div class="header-row">
+      <h1 class="title">Grid de Pedidos</h1>
+      <span class="pill">{{ pedidos().length }} registros</span>
+    </div>
+
+    @if (loading()) {
+      <p class="text-muted">Cargando pedidos...</p>
+    }
+
+    @if (errorMessage()) {
+      <p class="alert alert-danger" role="alert">{{ errorMessage() }}</p>
+    }
+
+    @if (!loading() && !errorMessage()) {
+      <div class="table-responsive">
+        <table class="table table-striped table-hover align-middle mb-0">
+          <thead class="table-light">
+            <tr>
+              <th>ID Pedido</th>
+              <th>ID Cliente</th>
+              <th>ID Empleado Ventas</th>
+              <th>Fecha solicitud</th>
+              <th>Validacion tecnica</th>
+              <th>Validacion financiera</th>
+              <th>Estado pedido</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (pedido of pedidos(); track pedido.id_pedido) {
+              <tr>
+                <td>{{ pedido.id_pedido }}</td>
+                <td>{{ pedido.id_cliente ?? '-' }}</td>
+                <td>{{ pedido.id_empleado_ventas ?? '-' }}</td>
+                <td>{{ pedido.fecha_solicitud }}</td>
+                <td>{{ pedido.validacion_tecnica || '-' }}</td>
+                <td>{{ pedido.validacion_financiera || '-' }}</td>
+                <td>{{ pedido.estado_pedido || '-' }}</td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    }
+  </div>
+</section>

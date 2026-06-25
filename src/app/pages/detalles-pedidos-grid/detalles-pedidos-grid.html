@@ -1,0 +1,43 @@
+<section class="detalles-pedidos-page">
+  <div class="detalles-pedidos-shell">
+    <div class="header-row">
+      <h1 class="title">Grid de detalles_pedidos</h1>
+      <span class="pill">{{ detalles().length }} registros</span>
+    </div>
+
+    @if (loading()) {
+      <p class="text-muted">Cargando detalles de pedidos...</p>
+    }
+
+    @if (errorMessage()) {
+      <p class="alert alert-danger" role="alert">{{ errorMessage() }}</p>
+    }
+
+    @if (!loading() && !errorMessage()) {
+      <div class="table-responsive">
+        <table class="table table-striped table-hover align-middle mb-0">
+          <thead class="table-light">
+            <tr>
+              <th>ID Detalle</th>
+              <th>ID Pedido</th>
+              <th>ID Producto</th>
+              <th>Cantidad</th>
+              <th>Precio total</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (detalle of detalles(); track detalle.id_detalle) {
+              <tr>
+                <td>{{ detalle.id_detalle }}</td>
+                <td>{{ detalle.id_pedido ?? '-' }}</td>
+                <td>{{ detalle.id_producto ?? '-' }}</td>
+                <td>{{ detalle.cantidad }}</td>
+                <td>{{ detalle.precio_total }}</td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    }
+  </div>
+</section>

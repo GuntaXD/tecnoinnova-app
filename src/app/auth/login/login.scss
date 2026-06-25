@@ -1,0 +1,77 @@
+.login-page {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 1.5rem;
+  background: radial-gradient(circle at top right, #d2f7e5, #f7f8ff 45%, #f7f8f9);
+}
+
+.login-shell {
+  width: min(100%, 420px);
+  background: #ffffff;
+  border-radius: 16px;
+  padding: 2rem;
+  box-shadow: 0 16px 40px rgba(10, 20, 40, 0.08);
+  border: 1px solid #e9edf5;
+}
+
+.title {
+  margin: 0;
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: #1f2a44;
+}
+
+.subtitle {
+  margin: 0.5rem 0 1.5rem;
+  color: #62708a;
+}
+
+.login-form {
+  display: grid;
+  gap: 0.6rem;
+}
+
+.login-form label {
+  font-weight: 600;
+  color: #32415f;
+}
+
+.form-control {
+  padding: 0.7rem 0.85rem;
+  border-radius: 10px;
+  border: 1px solid #cfd8e8;
+}
+
+.form-control:focus {
+  border-color: #4f7dff;
+  box-shadow: 0 0 0 0.2rem rgba(79, 125, 255, 0.2);
+}
+
+.field-error {
+  color: #c62f2f;
+  margin-bottom: 0.2rem;
+}
+
+.submit {
+  margin-top: 0.6rem;
+  padding: 0.7rem;
+  border-radius: 10px;
+}
+
+.extra-links {
+  margin-top: 1rem;
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.extra-links a {
+  color: #3558c7;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.extra-links a:hover {
+  text-decoration: underline;
+}

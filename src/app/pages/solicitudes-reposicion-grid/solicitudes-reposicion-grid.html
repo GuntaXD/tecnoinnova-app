@@ -1,0 +1,45 @@
+<section class="solicitudes-page">
+  <div class="solicitudes-shell">
+    <div class="header-row">
+      <h1 class="title">Grid de Solicitudes de Reposicion</h1>
+      <span class="pill">{{ solicitudes().length }} registros</span>
+    </div>
+
+    @if (loading()) {
+      <p class="text-muted">Cargando solicitudes de reposicion...</p>
+    }
+
+    @if (errorMessage()) {
+      <p class="alert alert-danger" role="alert">{{ errorMessage() }}</p>
+    }
+
+    @if (!loading() && !errorMessage()) {
+      <div class="table-responsive">
+        <table class="table table-striped table-hover align-middle mb-0">
+          <thead class="table-light">
+            <tr>
+              <th>ID Solicitud</th>
+              <th>ID Producto</th>
+              <th>ID Proveedor</th>
+              <th>Cantidad solicitada</th>
+              <th>Fecha solicitud</th>
+              <th>Estado solicitud</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (solicitud of solicitudes(); track solicitud.id_solicitud) {
+              <tr>
+                <td>{{ solicitud.id_solicitud }}</td>
+                <td>{{ solicitud.id_producto ?? '-' }}</td>
+                <td>{{ solicitud.id_proveedor ?? '-' }}</td>
+                <td>{{ solicitud.cantidad_solicitada }}</td>
+                <td>{{ solicitud.fecha_solicitud }}</td>
+                <td>{{ solicitud.estado_solicitud || '-' }}</td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    }
+  </div>
+</section>

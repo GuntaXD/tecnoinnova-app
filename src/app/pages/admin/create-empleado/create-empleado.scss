@@ -1,0 +1,61 @@
+.admin-page {
+  min-height: calc(100vh - 120px);
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding-top: 1rem;
+}
+
+.admin-shell {
+  width: 100%;
+  max-width: 680px;
+  padding: 1.25rem;
+  border-radius: 14px;
+  border: 1px solid #d9e2ef;
+  background: #ffffff;
+  box-shadow: 0 8px 26px rgba(20, 35, 70, 0.08);
+}
+
+.title {
+  margin: 0;
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: #1f2a44;
+}
+
+.subtitle {
+  margin: 0.4rem 0 1.2rem;
+  color: #5f6f8f;
+}
+
+.admin-form {
+  display: grid;
+  gap: 0.65rem;
+}
+
+.admin-form label {
+  font-weight: 600;
+  color: #2c3b58;
+}
+
+.form-control {
+  border-radius: 10px;
+  border: 1px solid #cfd8e8;
+  padding: 0.7rem 0.85rem;
+}
+
+.form-control:focus {
+  border-color: #4f7dff;
+  box-shadow: 0 0 0 0.2rem rgba(79, 125, 255, 0.2);
+}
+
+.field-error {
+  color: #c62f2f;
+  margin-bottom: 0.2rem;
+}
+
+.submit {
+  margin-top: 0.65rem;
+  width: fit-content;
+  min-width: 170px;
+}

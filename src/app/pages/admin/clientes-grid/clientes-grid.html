@@ -1,0 +1,49 @@
+<section class="clientes-page">
+  <div class="clientes-shell">
+    <div class="header-row">
+      <h1 class="title">Grid de Clientes</h1>
+      <span class="pill">{{ clientes().length }} registros</span>
+    </div>
+
+    @if (loading()) {
+      <p class="text-muted">Cargando clientes...</p>
+    }
+
+    @if (errorMessage()) {
+      <p class="alert alert-danger" role="alert">{{ errorMessage() }}</p>
+    }
+
+    @if (!loading() && !errorMessage()) {
+      <div class="table-responsive">
+        <table class="table table-striped table-hover align-middle mb-0">
+          <thead class="table-light">
+            <tr>
+              <th>Nombre completo</th>
+              <th>Correo</th>
+              <th>Direccion</th>
+              <th>Zona geografica</th>
+              <th>Telefono</th>
+              <th>Estado financiero</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (cliente of clientes(); track cliente.email) {
+              <tr>
+                <td>{{ cliente.nombre_completo }}</td>
+                <td>{{ cliente.email }}</td>
+                <td>{{ cliente.direccion }}</td>
+                <td>{{ cliente.zona_geografica }}</td>
+                <td>{{ cliente.telefono }}</td>
+                <td>
+                  <span class="badge" [class.bg-success]="cliente.estado_financiero" [class.bg-secondary]="!cliente.estado_financiero">
+                    {{ cliente.estado_financiero ? 'Al dia' : 'Pendiente' }}
+                  </span>
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    }
+  </div>
+</section>

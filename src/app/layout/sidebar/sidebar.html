@@ -14,7 +14,12 @@
   <hr />
   <ul class="nav nav-pills flex-column mb-auto">
     <li class="nav-item">
-      <a href="#" class="nav-link active" aria-current="page">
+      <a
+        routerLink="/"
+        class="nav-link"
+        routerLinkActive="active"
+        [routerLinkActiveOptions]="{ exact: true }"
+      >
         <svg class="bi pe-none me-2" width="16" height="16" aria-hidden="true">
           <use xlink:href="#home"></use>
         </svg>
@@ -29,54 +34,103 @@
         Dashboard
       </a>
     </li>
-    <li>
-      <a href="#" class="nav-link link-body-emphasis">
-        <svg class="bi pe-none me-2" width="16" height="16" aria-hidden="true">
-          <use xlink:href="#table"></use>
-        </svg>
-        Orders
-      </a>
-    </li>
-    <li>
-      <a href="#" class="nav-link link-body-emphasis">
-        <svg class="bi pe-none me-2" width="16" height="16" aria-hidden="true">
-          <use xlink:href="#grid"></use>
-        </svg>
-        Products
-      </a>
-    </li>
-    <li>
-      <a href="#" class="nav-link link-body-emphasis">
-        <svg class="bi pe-none me-2" width="16" height="16" aria-hidden="true">
-          <use xlink:href="#people-circle"></use>
-        </svg>
-        Customers
-      </a>
-    </li>
+    @if (canViewAdmin()) {
+      <li>
+        <a routerLink="/servicios" class="nav-link link-body-emphasis" routerLinkActive="active">
+          <svg class="bi pe-none me-2" width="16" height="16" aria-hidden="true">
+            <use xlink:href="#grid"></use>
+          </svg>
+          Servicios
+        </a>
+      </li>
+      <li>
+        <a routerLink="/ordenes" class="nav-link link-body-emphasis" routerLinkActive="active">
+          <svg class="bi pe-none me-2" width="16" height="16" aria-hidden="true">
+            <use xlink:href="#table"></use>
+          </svg>
+          Ordenes
+        </a>
+      </li>
+      <li>
+        <a routerLink="/pedidos" class="nav-link link-body-emphasis" routerLinkActive="active">
+          <svg class="bi pe-none me-2" width="16" height="16" aria-hidden="true">
+            <use xlink:href="#table"></use>
+          </svg>
+          Pedidos
+        </a>
+      </li>
+      <li>
+        <a routerLink="/proveedores" class="nav-link link-body-emphasis" routerLinkActive="active">
+          <svg class="bi pe-none me-2" width="16" height="16" aria-hidden="true">
+            <use xlink:href="#table"></use>
+          </svg>
+          Proveedores
+        </a>
+      </li>
+      <li>
+        <a routerLink="/reportes" class="nav-link link-body-emphasis" routerLinkActive="active">
+          <svg class="bi pe-none me-2" width="16" height="16" aria-hidden="true">
+            <use xlink:href="#table"></use>
+          </svg>
+          Reportes
+        </a>
+      </li>
+      <li>
+        <a routerLink="/facturas" class="nav-link link-body-emphasis" routerLinkActive="active">
+          <svg class="bi pe-none me-2" width="16" height="16" aria-hidden="true">
+            <use xlink:href="#table"></use>
+          </svg>
+          Facturas
+        </a>
+      </li>
+      <li>
+        <a routerLink="/solicitudes-rep" class="nav-link link-body-emphasis" routerLinkActive="active">
+          <svg class="bi pe-none me-2" width="16" height="16" aria-hidden="true">
+            <use xlink:href="#table"></use>
+          </svg>
+          Solicitudes Rep.
+        </a>
+      </li>
+      <li>
+        <a routerLink="/seguimiento" class="nav-link link-body-emphasis" routerLinkActive="active">
+          <svg class="bi pe-none me-2" width="16" height="16" aria-hidden="true">
+            <use xlink:href="#table"></use>
+          </svg>
+          Seguimiento
+        </a>
+      </li>
+      <li>
+        <a routerLink="/detalles-pedidos" class="nav-link link-body-emphasis" routerLinkActive="active">
+          <svg class="bi pe-none me-2" width="16" height="16" aria-hidden="true">
+            <use xlink:href="#table"></use>
+          </svg>
+          detalles_pedidos
+        </a>
+      </li>
+      <li>
+        <a routerLink="/admin/clientes" class="nav-link link-body-emphasis" routerLinkActive="active">
+          <svg class="bi pe-none me-2" width="16" height="16" aria-hidden="true">
+            <use xlink:href="#people-circle"></use>
+          </svg>
+          Clientes
+        </a>
+      </li>
+      <li>
+        <a routerLink="/admin" class="nav-link link-body-emphasis" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">
+          <svg class="bi pe-none me-2" width="16" height="16" aria-hidden="true">
+            <use xlink:href="#people-circle"></use>
+          </svg>
+          Admin
+        </a>
+      </li>
+      <li>
+        <a routerLink="/admin/empleados" class="nav-link link-body-emphasis" routerLinkActive="active">
+          <svg class="bi pe-none me-2" width="16" height="16" aria-hidden="true">
+            <use xlink:href="#table"></use>
+          </svg>
+          Grid Empleados
+        </a>
+      </li>
+    }
   </ul>
-  <hr />
-  <div class="dropdown" bis_skin_checked="1">
-    <a
-      href="#"
-      class="d-flex align-items-center link-body-emphasis text-decoration-none dropdown-toggle"
-      data-bs-toggle="dropdown"
-      aria-expanded="false"
-    >
-      <img
-        src="https://github.com/mdo.png"
-        alt=""
-        width="32"
-        height="32"
-        class="rounded-circle me-2"
-      />
-      <strong>mdo</strong>
-    </a>
-    <ul class="dropdown-menu text-small shadow">
-      <li><a class="dropdown-item" href="#">New project...</a></li>
-      <li><a class="dropdown-item" href="#">Settings</a></li>
-      <li><a class="dropdown-item" href="#">Profile</a></li>
-      <li><hr class="dropdown-divider" /></li>
-      <li><a class="dropdown-item" href="#">Sign out</a></li>
-    </ul>
-  </div>
 </div>

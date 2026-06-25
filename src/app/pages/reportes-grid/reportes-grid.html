@@ -1,0 +1,43 @@
+<section class="reportes-page">
+  <div class="reportes-shell">
+    <div class="header-row">
+      <h1 class="title">Grid de Reportes</h1>
+      <span class="pill">{{ reportes().length }} registros</span>
+    </div>
+
+    @if (loading()) {
+      <p class="text-muted">Cargando reportes...</p>
+    }
+
+    @if (errorMessage()) {
+      <p class="alert alert-danger" role="alert">{{ errorMessage() }}</p>
+    }
+
+    @if (!loading() && !errorMessage()) {
+      <div class="table-responsive">
+        <table class="table table-striped table-hover align-middle mb-0">
+          <thead class="table-light">
+            <tr>
+              <th>ID Reporte</th>
+              <th>ID Orden</th>
+              <th>Fecha ejecucion</th>
+              <th>Firma cliente</th>
+              <th>Observaciones</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (reporte of reportes(); track reporte.id_reporte) {
+              <tr>
+                <td>{{ reporte.id_reporte }}</td>
+                <td>{{ reporte.id_orden }}</td>
+                <td>{{ reporte.fecha_ejecucion || '-' }}</td>
+                <td>{{ reporte.firma_cliente || '-' }}</td>
+                <td>{{ reporte.observaciones || '-' }}</td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    }
+  </div>
+</section>

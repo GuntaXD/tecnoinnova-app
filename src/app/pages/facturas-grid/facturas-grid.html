@@ -1,0 +1,43 @@
+<section class="facturas-page">
+  <div class="facturas-shell">
+    <div class="header-row">
+      <h1 class="title">Grid de Facturas</h1>
+      <span class="pill">{{ facturas().length }} registros</span>
+    </div>
+
+    @if (loading()) {
+      <p class="text-muted">Cargando facturas...</p>
+    }
+
+    @if (errorMessage()) {
+      <p class="alert alert-danger" role="alert">{{ errorMessage() }}</p>
+    }
+
+    @if (!loading() && !errorMessage()) {
+      <div class="table-responsive">
+        <table class="table table-striped table-hover align-middle mb-0">
+          <thead class="table-light">
+            <tr>
+              <th>ID Factura</th>
+              <th>ID Pedido</th>
+              <th>Fecha emision</th>
+              <th>Monto total</th>
+              <th>Ruta archivo digital</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (factura of facturas(); track factura.id_factura) {
+              <tr>
+                <td>{{ factura.id_factura }}</td>
+                <td>{{ factura.id_pedido }}</td>
+                <td>{{ factura.fecha_emision }}</td>
+                <td>{{ factura.monto_total }}</td>
+                <td>{{ factura.ruta_archivo_digital || '-' }}</td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    }
+  </div>
+</section>
